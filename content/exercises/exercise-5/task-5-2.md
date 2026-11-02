@@ -1,35 +1,30 @@
 ---
-date: '2025-10-22T22:54:54+02:00'
+date: '2025-11-05T23:22:56+01:00'
 title: 'Úloha 5.2'
 weight: 2
 ---
 
-Napíšte program, zdrojový kód, v jazyku C použitím štandardu C17, ktorý zapíše do súboru výpočty, ktoré zadá používateľ.
-Program bude sčítavať dve čísla, ktoré zadá používateľ a vypíše ich výsledok na štandardný výstup a zároveň zapíše
-výpočet do súboru.
-Program si pýta dve čísla pre výpočet v cykle do nekonečna pokiaľ používateľ namiesto prvého čísla nezadá znak _'q'_.
+Napíšte program, zdrojový kód, v jazyku C použitím štandardu C17, ktorý definuje premennú typu _int m_ a _pointer ab_.
+Napíšte program tak aby hodnota premennej _m_ menila tak aby vyhovovala nižšie uvedeným výpisom a aby pointer _ab_
+ukazoval na hodnotu premennej _m_.
 
-Výpočet je uložený do súboru ako trojica čísel oddelená medzerou. Každý výpočet je uložený do nového riadku.
-Výpočty ukladajte do súboru _**vypocty.txt**_ do rovnakého priečinku ako je váš zdrojový súbor `main.c` .
-Ak súbor neexistuje, vytvorte ho programom. Ak súbor pri otvorení existuje prepíšte jeho existujúce dáta novými.
-
-> [!WARNING]
-> Dávajte si pozor na zatvorenie súboru pred skončením programu.
-
-### Príklady vstupov / výstupov programu
-
-Ak vstupy od používateľa pre výpočty boli v nasledovnom poradí:
-
-- 5 a 3
-- 8 a 7
-- 21 a 56
-
-Program by mal vytvoriť súbor _vypocty.txt_ s nasledovným obsahom:
+Program by mal vypísať na štandardný výstup nasledovné:
 
 ```text
-5 3 8
-8 7 15
-21 56 77
+Address of m : <adresa>
+Value of m : 29
+
+Now ab is assigned with the address of m.
+Address of pointer ab : <adresa> 
+Content of pointer ab : 29 
+
+The value of m assigned to 34 now. 
+Address of pointer ab : <adresa> 
+Content of pointer ab : 34 
+
+The pointer variable ab is assigned with the value 7 now.
+Address of m : <adresa>
+Value of m : 7 
 ```
 
 ---
@@ -40,35 +35,76 @@ Tu neskôr pribudne príkladné riešenie
 
 ```C
 #include <stdio.h>
-#include <stdlib.h>
-#include <limits.h>
-
-int get_input(char *message) {
-    char input[100];
-    printf("%s", message);
-    scanf("%s", input);
-    if (input[0] == 'q') return INT_MIN;
-    return atoi(input);
-}
 
 int main() {
-    FILE *file = fopen("vypocty.txt", "w+");
-    if (file == NULL) return 1;
+    // Definícia premennej a pointeru
+    int m;
+    int *ab;
 
-    while (1) {
-        int a, b, result;
-        a = get_input("Zadajte prvé číslo pre súčet: ");
-        if(a == INT_MIN) break;
-        b = get_input("Zadajte druhé číslo pre súčet: ");
-        result = a + b;
-        printf("%d + %d = %d\n", a, b, result);
-        fprintf(file, "%d %d %d\n", a, b, result);
-        printf("-------------\n");
-    }
+    // Nastavenie počiatočnej hodnoty premennej m
+    m = 29;
+    printf("Address of m : %p\n", &m);
+    printf("Value of m : %d\n", m);
 
-    fclose(file);
+    // Nastavenie pointeru ab na adresu premennej m
+    ab = &m;
+    printf("\nNow ab is assigned with the address of m.\n");
+    printf("Address of pointer ab : %p\n", ab);
+    printf("Content of pointer ab : %d\n", *ab);
+
+    // Zmena hodnoty m cez pointer
+    m = 34;
+    printf("\nThe value of m assigned to 34 now.\n");
+    printf("Address of pointer ab : %p\n", ab);
+    printf("Content of pointer ab : %d\n", *ab);
+
+    // Zmena hodnoty premennej m priamo cez pointer ab
+    *ab = 7;
+    printf("\nThe pointer variable ab is assigned with the value 7 now.\n");
+    printf("Address of m : %p\n", &m);
+    printf("Value of m : %d\n", m);
+
     return 0;
 }
+```
+
+##### Vysvetlenie
+
+1. Premenné a pointery:
+    * m je premenná typu int.
+    * ab je pointer na int, ktorý ukazuje na adresu premennej m.
+
+3. Počiatočné hodnoty:
+    * Premenná m je inicializovaná hodnotou 29.
+
+3. Pointer priraďuje adresu:
+    * Pointer ab je nastavený na adresu premennej m pomocou operátora &.
+
+4. Zmena hodnoty m:
+    * Hodnota m je priamo zmenená a výpis potvrdzuje adresu a obsah cez pointer.
+
+5. Zmena cez pointer:
+    * Hodnota premennej m je zmenená priamo pomocou pointera ab s použitím operátora dereferencie *.
+
+#### Príklad výstupu
+
+Pri spustení programu môže byť výstup nasledovný (adresy sa môžu líšiť podľa systému):
+
+```text
+Address of m : 0x7ffc7d9d314c
+Value of m : 29
+
+Now ab is assigned with the address of m.
+Address of pointer ab : 0x7ffc7d9d314c
+Content of pointer ab : 29
+
+The value of m assigned to 34 now.
+Address of pointer ab : 0x7ffc7d9d314c
+Content of pointer ab : 34
+
+The pointer variable ab is assigned with the value 7 now.
+Address of m : 0x7ffc7d9d314c
+Value of m : 7
 ```
 
 -->

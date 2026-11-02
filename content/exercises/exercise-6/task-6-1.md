@@ -1,25 +1,26 @@
 ---
-date: '2025-11-05T23:22:53+01:00'
+date: '2025-10-22T22:54:51+02:00'
 title: 'Úloha 6.1'
 weight: 1
 ---
 
-Napíšte program, zdrojový kód, v jazyku C použitím štandardu C17, ktorý definuje premenné typu _int_ _m_, _n_ a _o_ a
-pointer _z_, ktorý je pointer na premennú _m_. Premennej m priraďte ľubovolnú hodnotu.
+Napíšte program, zdrojový kód, v jazyku C použitím štandardu C17, ktorý otvorí existujúci súbor **_data.txt_**,
+načíta všetky údaje a vypíše ich na štandardný výstup.
 
-Program by mal vypísať na štandardný výstup následné reťazce:
+Dáta zo súboru načítajte po riadkoch a každý riadok hneď po načítaní vypíšte. Snažte sa implementáciu spraviť tak aby
+v jednom momente bol načítaný len jeden riadok.
+
+> [!TIP]
+> Nezabudnite si pred spustením program vytvoriť súbor _data.txt_ v tom istom priečinku ako zdrojový súbor `main.c` .
+
+### Obsah súboru _data.txt_
 
 ```text
- z stores the address of m  = <aktuálna adresa>
- *z stores the value of m = <aktuálna hodnota>
- &m is the address of m = <aktuálna adresa>
- &n stores the address of n = <aktuálna adresa>
- &o  stores the address of o = <aktuálna adresa>
- &z stores the address of z = <aktuálna adresa>
+Na prvé cvičenie prišli všetci.
+Na druhé už o niečo menej.
+Na tretie už o málo menej.
+Na štvrté prišli tí, ktorí sa chcú niečo naučiť. 
 ```
-
-> [!NOTE]
-> Všimnite si, že ak program spustíte opakovane adresy premenných sa menia.
 
 ---
 
@@ -31,50 +32,20 @@ Tu neskôr pribudne príkladné riešenie
 #include <stdio.h>
 
 int main() {
-    // Definícia premenných
-    int m, n, o;
-    int *z;
+    FILE *file = fopen("data.txt", "r");
+    if (file == NULL) return 1;
 
-    // Priradenie hodnôt
-    m = 42; // Ľubovoľná hodnota
-    z = &m; // Pointer z ukazuje na premennú m
+    int character_limit = 100;
+    char line[character_limit];
+    while (1) {
+        char *result = fgets(line, character_limit, file);
+        if (result == NULL) break;
+        printf("%s", line);
+    }
 
-    // Výpis požadovaných informácií
-    printf("z stores the address of m = %p\n", z);
-    printf("*z stores the value of m = %d\n", *z);
-    printf("&m is the address of m = %p\n", &m);
-    printf("&n stores the address of n = %p\n", &n);
-    printf("&o stores the address of o = %p\n", &o);
-    printf("&z stores the address of z = %p\n", &z);
-
+    fclose(file);
     return 0;
 }
-```
-
-#### Vysvetlenie
-
-1. Premenné a pointery:
-    * m, n, a o sú premennej typu int.
-    * z je pointer na int, ktorý uchováva adresu premennej m.
-
-2. Priradenie hodnôt:
-    * Premennej m priraďujeme hodnotu 42 (môže byť ľubovoľná).
-    * Pointer z nastavujeme na adresu premennej m pomocou operátora &.
-
-3. Výpis:
-    * Adresy a hodnoty sa vypisujú pomocou formátovacieho reťazca %p (pre pointery) a %d (pre hodnotu typu int).
-
-#### Príklady výstupu
-
-Po spustení program môže byť výstup nasledovný (samozrejme adresy líšia medzi spusteniami):
-
-```text
-z stores the address of m = 0x7ffcb5e7914c
-*z stores the value of m = 42
-&m is the address of m = 0x7ffcb5e7914c
-&n stores the address of n = 0x7ffcb5e79148
-&o stores the address of o = 0x7ffcb5e79144
-&z stores the address of z = 0x7ffcb5e79138
 ```
 
 -->

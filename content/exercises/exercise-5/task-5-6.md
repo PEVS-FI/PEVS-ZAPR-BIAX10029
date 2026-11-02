@@ -1,6 +1,6 @@
 ---
 date: '2025-11-05T23:23:04+01:00'
-title: 'Úloha 6.6'
+title: 'Úloha 5.6'
 weight: 6
 ---
 
@@ -17,7 +17,7 @@ Pri implementácií použitie inkrementáciu pointrov, resp. pričítanie čísl
 ### Príklady vstupov / výstupov programu
 
 - pre vstupný reťacez "Milan" funkcia vráti 5
-- pre vstupný reťacez "Cvicenie6" funkcia vráti 9
+- pre vstupný reťacez "Cvicenie5" funkcia vráti 9
 - pre vstupný reťacez "" funkcia vráti 0
 
 ---
@@ -45,7 +45,7 @@ int stringLength(char *str) {
 int main() {
     // Testovacie reťazce
     char str1[] = "Milan";
-    char str2[] = "Cvicenie7";
+    char str2[] = "Cvicenie5";
     char str3[] = "";
 
     // Výstupy funkcie pre rôzne vstupy

@@ -1,6 +1,6 @@
 ---
 date: '2025-11-05T23:23:01+01:00'
-title: 'Úloha 6.5'
+title: 'Úloha 5.5'
 weight: 5
 ---
 
