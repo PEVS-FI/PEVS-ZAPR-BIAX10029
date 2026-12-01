@@ -28,9 +28,7 @@ Pre pole `[9,8,5,1,3]` program vypíše:
 
 ---
 
-Tu neskôr pribudne príkladné riešenie
-
-<!--
+{{< details title="Rozbaľ pre ukážku riešenia" closed="true" >}}
 
 ```C
 #include <stdio.h>
@@ -67,4 +65,4 @@ int main() {
     * %d sa používa na hodnoty typu int.
     * %p na výpis adries. Adresy sa pretypujú na (void *) pre kompatibilitu so štandardom %p.
 
--->
+{{< /details >}}

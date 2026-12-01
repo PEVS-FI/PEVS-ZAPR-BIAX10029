@@ -22,9 +22,7 @@ Pri implementácií použitie inkrementáciu pointrov, resp. pričítanie čísl
 
 ---
 
-Tu neskôr pribudne príkladné riešenie
-
-<!--
+{{< details title="Rozbaľ pre ukážku riešenia" closed="true" >}}
 
 ```C
 #include <stdio.h>
@@ -73,4 +71,4 @@ int main() {
     * Funkcia nevyžaduje žiadne externé knižnice okrem <stdio.h>.
     * Reťazec musí byť ukončený nulovým znakom '\0' (čo je štandard pre reťazce v C).
 
--->
+{{< /details >}}

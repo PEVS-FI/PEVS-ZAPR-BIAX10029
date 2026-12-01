@@ -49,9 +49,7 @@ value at address of cht= <hodnota>
 
 ---
 
-Tu neskôr pribudne príkladné riešenie
-
-<!--
+{{< details title="Rozbaľ pre ukážku riešenia" closed="true" >}}
 
 ```C
 #include <stdio.h>
@@ -156,4 +154,4 @@ value at address of fx = 256.450001
 value at address of cht = z
 ```
 
--->
+{{< /details >}}

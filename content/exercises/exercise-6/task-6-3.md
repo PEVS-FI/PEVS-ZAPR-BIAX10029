@@ -25,9 +25,7 @@ ako je v [úlohe 6.2](/exercises/exercise-6/task-6-2).
 
 ---
 
-Tu neskôr pribudne príkladné riešenie
-
-<!--
+{{< details title="Rozbaľ pre ukážku riešenia" closed="true" >}}
 
 ```C
 #include <stdio.h>
@@ -76,4 +74,5 @@ int main() {
     return 0;
 }
 ```
--->
+
+{{< /details >}}

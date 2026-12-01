@@ -29,9 +29,7 @@ Value of m : 7
 
 ---
 
-Tu neskôr pribudne príkladné riešenie
-
-<!--
+{{< details title="Rozbaľ pre ukážku riešenia" closed="true" >}}
 
 ```C
 #include <stdio.h>
@@ -107,4 +105,4 @@ Address of m : 0x7ffc7d9d314c
 Value of m : 7
 ```
 
--->
+{{< /details >}}

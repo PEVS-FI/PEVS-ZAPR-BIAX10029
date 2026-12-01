@@ -34,9 +34,7 @@ Program by mal vytvoriť súbor _vypocty.txt_ s nasledovným obsahom:
 
 ---
 
-Tu neskôr pribudne príkladné riešenie
-
-<!--
+{{< details title="Rozbaľ pre ukážku riešenia" closed="true" >}}
 
 ```C
 #include <stdio.h>
@@ -71,4 +69,4 @@ int main() {
 }
 ```
 
--->
+{{< /details >}}

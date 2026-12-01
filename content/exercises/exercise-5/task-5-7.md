@@ -22,9 +22,7 @@ Pre pole `[9,8,5,1,3]` program vypíše:
 
 ---
 
-Tu neskôr pribudne príkladné riešenie
-
-<!--
+{{< details title="Rozbaľ pre ukážku riešenia" closed="true" >}}
 
 ```C
 #include <stdio.h>
@@ -71,4 +69,4 @@ Array elements in reverse order:
 10
 ```
 
--->
+{{< /details >}}
