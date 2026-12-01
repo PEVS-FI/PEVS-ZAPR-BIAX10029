@@ -394,3 +394,12 @@ spoločného kanála ani do záložky Súbory tímu. Odovzdanie samotného zdroj
 
 V prípade otázok alebo technických problémov kontaktujte vyučujúceho cez komunikačné kanály predmetu.
 
+---
+
+# Riešenie
+
+Na githube je dostupné ukážkové riešenie zadania. Samozrejme ide iba o jedno možné vypracovanie.
+
+[https://github.com/Interes-Group/pevs-zapr-2026-zadanie1-solution](https://github.com/Interes-Group/pevs-zapr-2026-zadanie1-solution)
+
+Repozitár obsahuje ja vysvetlenie implementácie v súbore SOLUTION.md.
