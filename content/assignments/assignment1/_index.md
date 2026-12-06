@@ -50,9 +50,6 @@ odovzdanie. **Neprikladaj iba súbor main.c ani pôvodný, neupravený ZIP šabl
 
 # 🚀 MISSION CONTROL – Simulátor vesmírnej výpravy
 
-![C17](https://img.shields.io/badge/language-C17-blue)
-![Termín odovzdania](https://img.shields.io/badge/termin-06.11.2026-red)
-
 ## Cieľ zadania
 
 Cieľom zadania je implementovať konzolovú aplikáciu (CLI – command line interface) v jazyku C, ktorá simuluje
